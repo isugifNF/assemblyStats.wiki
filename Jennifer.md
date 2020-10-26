@@ -68,6 +68,220 @@ find newStats3/
 
 Start debugging and tuning for Ceres...
 
+#### List Datasets
+
+```
+nextflow run main.nf --listDatasets -profile ceres,singularity
+```
+
+<details><summary>output</summary>
+
+```
+N E X T F L O W  ~  version 20.07.1
+Launching `main.nf` [soggy_poincare] - revision: c15eed71d7
+[-        ] process > runBUSCOlist -
+[-        ] process > runBUSCOlist [  0%] 0 of 1
+executor >  slurm (1)
+executor >  slurm (1)
+[db/9af1be] process > runBUSCOlist [  0%] 0 of 1
+Pulling Singularity image docker://ezlabgva/busco:v4.1.2_cv1 [cache /lustre/project/isu_gif_vrsc/jenchang/github/assemblyStats/work/singularity/ezlabgva-busco-v4.1.2_cv1.img]
+WARN: Singularity cache directory has not been defined -- Remote image will be stored in the path: /lustre/project/isu_gif_vrsc/jenchang/github/assemblyStats/work/singularity -- Use env variable NXF_SINGULARITY_CACHEDIR to specify a different location
+INFO:	Downloading information on latest versions of BUSCO data...
+INFO:	Downloading file 'https://busco-data.ezlab.org/v4/data/information/lineages_list.2019-11-27.txt.tar.gz'
+INFO:	Decompressing file '/local/bgfs/jennifer.chang/5200895/nxf.bDFSpgOnuL/busco_downloads/information/lineages_list.2019-11-27.txt.tar.gz'
+
+################################################
+
+Datasets available to be used with BUSCOv4 as of 2019/11/27:
+
+ bacteria_odb10
+     - acidobacteria_odb10
+     - actinobacteria_phylum_odb10
+         - actinobacteria_class_odb10
+             - corynebacteriales_odb10
+             - micrococcales_odb10
+             - propionibacteriales_odb10
+             - streptomycetales_odb10
+             - streptosporangiales_odb10
+         - coriobacteriia_odb10
+             - coriobacteriales_odb10
+     - aquificae_odb10
+     - bacteroidetes-chlorobi_group_odb10
+         - bacteroidetes_odb10
+             - bacteroidia_odb10
+                 - bacteroidales_odb10
+             - cytophagia_odb10
+                 - cytophagales_odb10
+             - flavobacteriia_odb10
+                 - flavobacteriales_odb10
+             - sphingobacteriia_odb10
+         - chlorobi_odb10
+     - chlamydiae_odb10
+     - chloroflexi_odb10
+     - cyanobacteria_odb10
+         - chroococcales_odb10
+         - nostocales_odb10
+         - oscillatoriales_odb10
+         - synechococcales_odb10
+     - firmicutes_odb10
+         - bacilli_odb10
+             - bacillales_odb10
+             - lactobacillales_odb10
+         - clostridia_odb10
+             - clostridiales_odb10
+             - thermoanaerobacterales_odb10
+         - selenomonadales_odb10
+         - tissierellia_odb10
+             - tissierellales_odb10
+     - fusobacteria_odb10
+         - fusobacteriales_odb10
+     - planctomycetes_odb10
+     - proteobacteria_odb10
+         - alphaproteobacteria_odb10
+             - rhizobiales_odb10
+                 - rhizobium-agrobacterium_group_odb10
+             - rhodobacterales_odb10
+             - rhodospirillales_odb10
+             - rickettsiales_odb10
+             - sphingomonadales_odb10
+         - betaproteobacteria_odb10
+             - burkholderiales_odb10
+             - neisseriales_odb10
+             - nitrosomonadales_odb10
+         - delta-epsilon-subdivisions_odb10
+             - deltaproteobacteria_odb10
+                 - desulfobacterales_odb10
+                 - desulfovibrionales_odb10
+                 - desulfuromonadales_odb10
+             - epsilonproteobacteria_odb10
+                 - campylobacterales_odb10
+         - gammaproteobacteria_odb10
+             - alteromonadales_odb10
+             - cellvibrionales_odb10
+             - chromatiales_odb10
+             - enterobacterales_odb10
+             - legionellales_odb10
+             - oceanospirillales_odb10
+             - pasteurellales_odb10
+             - pseudomonadales_odb10
+             - thiotrichales_odb10
+             - vibrionales_odb10
+             - xanthomonadales_odb10
+     - spirochaetes_odb10
+         - spirochaetia_odb10
+             - spirochaetales_odb10
+     - synergistetes_odb10
+     - tenericutes_odb10
+         - mollicutes_odb10
+             - entomoplasmatales_odb10
+             - mycoplasmatales_odb10
+     - thermotogae_odb10
+     - verrucomicrobia_odb10
+ archaea_odb10
+     - thaumarchaeota_odb10
+     - thermoprotei_odb10
+         - thermoproteales_odb10
+         - sulfolobales_odb10
+         - desulfurococcales_odb10
+     - euryarchaeota_odb10
+         - thermoplasmata_odb10
+         - methanococcales_odb10
+         - methanobacteria_odb10
+         - methanomicrobia_odb10
+             - methanomicrobiales_odb10
+         - halobacteria_odb10
+             - halobacteriales_odb10
+             - natrialbales_odb10
+             - haloferacales_odb10
+ eukaryota_odb10
+     - alveolata_odb10
+         - apicomplexa_odb10
+             - aconoidasida_odb10
+                 - plasmodium_odb10
+             - coccidia_odb10
+     - euglenozoa_odb10
+     - fungi_odb10
+         - ascomycota_odb10
+             - dothideomycetes_odb10
+                 - capnodiales_odb10
+                 - pleosporales_odb10
+             - eurotiomycetes_odb10
+                 - chaetothyriales_odb10
+                 - eurotiales_odb10
+                 - onygenales_odb10
+             - leotiomycetes_odb10
+                 - helotiales_odb10
+             - saccharomycetes_odb10
+             - sordariomycetes_odb10
+                 - glomerellales_odb10
+                 - hypocreales_odb10
+         - basidiomycota_odb10
+             - agaricomycetes_odb10
+                 - agaricales_odb10
+                 - boletales_odb10
+                 - polyporales_odb10
+             - tremellomycetes_odb10
+         - microsporidia_odb10
+         - mucoromycota_odb10
+             - mucorales_odb10
+     - metazoa_odb10
+         - arthropoda_odb10
+             - arachnida_odb10
+             - insecta_odb10
+                 - endopterygota_odb10
+                     - diptera_odb10
+                     - hymenoptera_odb10
+                     - lepidoptera_odb10
+                 - hemiptera_odb10
+         - mollusca_odb10
+         - nematoda_odb10
+         - vertebrata_odb10
+             - actinopterygii_odb10
+                 - cyprinodontiformes_odb10
+             - tetrapoda_odb10
+                 - mammalia_odb10
+                     - eutheria_odb10
+                         - euarchontoglires_odb10
+                             - glires_odb10
+                             - primates_odb10
+                         - laurasiatheria_odb10
+                             - carnivora_odb10
+                             - cetartiodactyla_odb10
+                 - sauropsida_odb10
+                     - aves_odb10
+                         - passeriformes_odb10
+     - stramenopiles_odb10
+     - viridiplantae_odb10
+         - chlorophyta_odb10
+         - embryophyta_odb10
+             - liliopsida_odb10
+                 - poales_odb10
+             - eudicots_odb10
+                 - brassicales_odb10
+executor >  slurm (1)
+executor >  slurm (1)
+[db/9af1be] process > runBUSCOlist [100%] 1 of 1 ✔
+Pulling Singularity image docker://ezlabgva/busco:v4.1.2_cv1 [cache /lustre/project/isu_gif_vrsc/jenchang/github/assemblyStats/work/singularity/ezlabgva-busco-v4.1.2_cv1.img]
+WARN: Singularity cache directory has not been defined -- Remote image will be stored in the path: /lustre/project/isu_gif_vrsc/jenchang/github/assemblyStats/work/singularity -- Use env variable NXF_SINGULARITY_CACHEDIR to specify a different location
+
+[jennifer.chang@ceres19-compute-25 assemblyStats]$ ls -ltr
+total 100
+-rw-rw-r--. 1 jennifer.chang proj-isu_gif_vrsc   111 Oct 26 15:47 README.md
+-rw-rw-r--. 1 jennifer.chang proj-isu_gif_vrsc  1830 Oct 26 15:47 other.nf
+-rw-rw-r--. 1 jennifer.chang proj-isu_gif_vrsc 62780 Oct 26 15:47 headtest.fasta
+-rw-rw-r--. 1 jennifer.chang proj-isu_gif_vrsc  1949 Oct 26 15:48 nextflow.config
+drwxrwsr-x. 2 jennifer.chang proj-isu_gif_vrsc  4096 Oct 26 15:48 bin
+-rw-rw-r--. 1 jennifer.chang proj-isu_gif_vrsc  6397 Oct 26 15:59 main.nf
+drwxrwsr-x. 2 jennifer.chang proj-isu_gif_vrsc  4096 Oct 26 16:19 configs
+drwxrwsr-x. 4 jennifer.chang proj-isu_gif_vrsc  4096 Oct 26 16:22 work
+drwxrwsr-x. 2 jennifer.chang proj-isu_gif_vrsc  4096 Oct 26 16:22 out_dir
+[jennifer.chang@ceres19-compute-25 assemblyStats]$ cd out_dir/
+[jennifer.chang@ceres19-compute-25 out_dir]$ ls
+list.txt  report.html  timeline.html
+
+```
+</details>
+
 ### Notes:
 
 Ceres busco (v4.0.2) is out of date. Current stable version can be checked at [https://busco.ezlab.org/](https://busco.ezlab.org/) which is v4.1.2 as of Oct 26th, 2020.

@@ -48,15 +48,15 @@ nextflow run main.nf --genomes "*fasta" --outdir newStats3 --threads 16 --option
 #> N E X T F L O W  ~  version 20.07.1
 #> Launching `main.nf` [confident_shockley] - revision: dc357cdd49     -
 #> executor >  slurm (2)
+#> executor >  slurm (3)
 #> [-        ] process > runBUSCOlist             -
 #> [63/d6606b] process > runAssemblyStats (1)     [100%] 1 of 1 ✔
 #> [9d/d6f72e] process > runAssemblathonStats (1) [100%] 1 of 1 ✔
-#> [-        ] process > setupBUSCO               -
-#> Pulling Singularity image docker://ezlabgva/busco:v4.1.2_cv1 [cache /lustre/project/isu_gif_vrsc/jenchang/_wrkspc/2020-10-26_Andrew_assemblyStats/assemblyStats/work/singularity/ezlabgva-busco-v4.1.2_cv1.img]
-#> WARN: Singularity cache directory has not been defined -- Remote image will be stored in the path: /lustre/project/isu_gif_vrsc/jenchang/_wrkspc/2020-10-26_Andrew_assemblyStats/assemblyStats/work/singularity -- Use env variable NXF_SINGULARITY_CACHEDIR to specify a different location
-
-...waiting for it to finish, still running
+#> [11/ff49c2] process > setupBUSCO               [100%] 1 of 1 ✔
+#> Channel `genome_BUSCO` has been used twice as an input by process `runBUSCO` and another operator
 ```
+
+Start debugging and tuning for Ceres...
 
 ### Notes:
 

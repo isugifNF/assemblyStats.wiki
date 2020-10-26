@@ -54,6 +54,16 @@ nextflow run main.nf --genomes "*fasta" --outdir newStats3 --threads 16 --option
 #> [9d/d6f72e] process > runAssemblathonStats (1) [100%] 1 of 1 ✔
 #> [11/ff49c2] process > setupBUSCO               [100%] 1 of 1 ✔
 #> Channel `genome_BUSCO` has been used twice as an input by process `runBUSCO` and another operator
+
+
+find newStats3/
+
+#> newStats3/
+#> newStats3/assemblyStats
+#> newStats3/assemblyStats/headtest.assemblyStats
+#> newStats3/assemblathonStats
+#> newStats3/assemblathonStats/headtest.assemblathonStats
+#> newStats3/config
 ```
 
 Start debugging and tuning for Ceres...

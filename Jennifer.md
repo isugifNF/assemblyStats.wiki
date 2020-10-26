@@ -96,3 +96,15 @@ Atlas doesn't have busco yet
 Use "module spider" to find all possible modules and extensions.
 Use "module keyword key1 key2 ..." to search for all possible modules matching any of the "keys".
 ```
+
+There's some singularity weirdness on Atlas... been having to manually pull the images first and placing them in the `work/singularity` folder.
+
+```
+ml singularity
+
+singularity pull docker://ezlabgva/busco:v4.1.2_cv1
+singularity pull quay.io/biocontainers/downpore:0.3.3--h375a9b1_0
+singularity pull docker://swift
+
+mv *.img work/singularity/.
+```

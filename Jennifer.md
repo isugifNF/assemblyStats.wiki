@@ -282,6 +282,159 @@ list.txt  report.html  timeline.html
 ```
 </details>
 
+```
+nextflow run main.nf --genomes headtest.fasta -profile ceres,singularity
+```
+
+<details><summary>output- error</summary>
+
+```
+N E X T F L O W  ~  version 20.07.1
+Launching `main.nf` [grave_plateau] - revision: 12512c46d7
+[-        ] process > runBUSCOlist         -
+executor >  slurm (1)
+executor >  slurm (1)
+executor >  slurm (1)
+executor >  slurm (2)
+executor >  slurm (3)
+executor >  slurm (3)
+executor >  slurm (3)
+executor >  slurm (3)
+executor >  slurm (3)
+executor >  slurm (4)
+executor >  slurm (4)
+executor >  slurm (4)
+[-        ] process > runBUSCOlist             -
+[f8/07014b] process > runAssemblyStats (1)     [100%] 1 of 1 ✔
+[07/c51437] process > runAssemblathonStats (1) [100%] 1 of 1 ✔
+[35/211d7c] process > setupBUSCO               [100%] 1 of 1 ✔
+[43/51f7ea] process > runBUSCO (1)             [  0%] 0 of 1
+Pulling Singularity image docker://swift [cache /lustre/project/isu_gif_vrsc/jenchang/github/assemblyStats/work/singularity/swift.img]
+WARN: Singularity cache directory has not been defined -- Remote image will be stored in the path: /lustre/project/isu_gif_vrsc/jenchang/github/assemblyStats/work/singularity -- Use env variable NXF_SINGULARITY_CACHEDIR to specify a different location
+Error executing process > 'runBUSCO (1)'
+
+Caused by:
+  Missing output file(s) `headtest/short_summary.specific.*.txt` expected by process `runBUSCO (1)`
+
+Command executed:
+
+  busco     -o headtest     -i headtest.fasta     --auto-lineage     -m genome     -c 16     -f
+
+Command exit status:
+  0
+
+Command output:
+  INFO:	[hmmsearch]	39 of 194 task(s) completed
+  INFO:	[hmmsearch]	59 of 194 task(s) completed
+  INFO:	[hmmsearch]	78 of 194 task(s) completed
+  INFO:	[hmmsearch]	97 of 194 task(s) completed
+  INFO:	[hmmsearch]	117 of 194 task(s) completed
+  INFO:	[hmmsearch]	136 of 194 task(s) completed
+  INFO:	[hmmsearch]	156 of 194 task(s) completed
+  INFO:	[hmmsearch]	175 of 194 task(s) completed
+  INFO:	[hmmsearch]	194 of 194 task(s) completed
+  WARNING:	BUSCO did not find any match. Make sure to check the log files if this is unexpected.
+  INFO:	Results:	C:0.0%[S:0.0%,D:0.0%],F:0.0%,M:100.0%,n:194	   
+  
+  INFO:	Downloading file 'https://busco-data.ezlab.org/v4/data/lineages/bacteria_odb10.2020-03-06.tar.gz'
+  INFO:	Decompressing file '/local/bgfs/jennifer.chang/5201521/nxf.ZePY1c0zfl/busco_downloads/lineages/bacteria_odb10.tar.gz'
+  INFO:	Running BUSCO using lineage dataset bacteria_odb10 (prokaryota, 2020-03-06)
+  INFO:	***** Run Prodigal on input to predict and extract genes *****
+  INFO:	Running Prodigal with genetic code 4 in meta mode
+  INFO:	Running 1 job(s) on prodigal, starting at 10/26/2020 17:05:46
+  INFO:	[prodigal]	1 of 1 task(s) completed
+  INFO:	Genetic code 4 selected as optimal
+  INFO:	***** Run HMMER on gene sequences *****
+  INFO:	Running 124 job(s) on hmmsearch, starting at 10/26/2020 17:05:46
+  INFO:	[hmmsearch]	13 of 124 task(s) completed
+  INFO:	[hmmsearch]	25 of 124 task(s) completed
+  INFO:	[hmmsearch]	50 of 124 task(s) completed
+  INFO:	[hmmsearch]	50 of 124 task(s) completed
+  INFO:	[hmmsearch]	63 of 124 task(s) completed
+executor >  slurm (4)
+[-        ] process > runBUSCOlist             -
+[f8/07014b] process > runAssemblyStats (1)     [100%] 1 of 1 ✔
+[07/c51437] process > runAssemblathonStats (1) [100%] 1 of 1 ✔
+[35/211d7c] process > setupBUSCO               [100%] 1 of 1 ✔
+[43/51f7ea] process > runBUSCO (1)             [100%] 1 of 1, failed: 1 ✘
+Pulling Singularity image docker://swift [cache /lustre/project/isu_gif_vrsc/jenchang/github/assemblyStats/work/singularity/swift.img]
+WARN: Singularity cache directory has not been defined -- Remote image will be stored in the path: /lustre/project/isu_gif_vrsc/jenchang/github/assemblyStats/work/singularity -- Use env variable NXF_SINGULARITY_CACHEDIR to specify a different location
+Error executing process > 'runBUSCO (1)'
+
+Caused by:
+  Missing output file(s) `headtest/short_summary.specific.*.txt` expected by process `runBUSCO (1)`
+
+Command executed:
+
+  busco     -o headtest     -i headtest.fasta     --auto-lineage     -m genome     -c 16     -f
+
+Command exit status:
+  0
+
+Command output:
+  INFO:	[hmmsearch]	39 of 194 task(s) completed
+  INFO:	[hmmsearch]	59 of 194 task(s) completed
+  INFO: [hmmsearch]	78 of 194 task(s) completed
+  INFO::[hmmsearch]genes97 of 194 task(s) completed
+  INFO::[hmmsearch]CO an117 of 194 task(s) completed
+  INFO::[hmmsearch]ck th136 of 194 task(s) completed
+  INFO:	[hmmsearch]	156 of 194 task(s) completed
+  INFO:r[hmmsearch]	175 of 194 task(s) completed
+  INFO:r[hmmsearch]su_gi194 of 194 task(s) completed
+  WARNING:	BUSCO did not find any match. Make sure to check the log files if this is unexpected.
+  INFO:uResults:licate tC:0.0%[S:0.0%,D:0.0%],F:0.0%,M:100.0%,n:194r and   
+  
+  INFO:	Downloading file 'https://busco-data.ezlab.org/v4/data/lineages/bacteria_odb10.2020-03-06.tar.gz'
+  INFO:	Decompressing file '/local/bgfs/jennifer.chang/5201521/nxf.ZePY1c0zfl/busco_downloads/lineages/bacteria_odb10.tar.gz'
+  INFO:	Running BUSCO using lineage dataset bacteria_odb10 (prokaryota, 2020-03-06)
+  INFO:	***** Run Prodigal on input to predict and extract genes *****
+  INFO:	Running Prodigal with genetic code 4 in meta mode
+  INFO:	Running 1 job(s) on prodigal, starting at 10/26/2020 17:05:46
+  INFO:	[prodigal]	1 of 1 task(s) completed
+  INFO:	Genetic code 4 selected as optimal
+  INFO:	***** Run HMMER on gene sequences *****
+  INFO:	Running 124 job(s) on hmmsearch, starting at 10/26/2020 17:05:46
+  INFO:	[hmmsearch]	13 of 124 task(s) completed
+  INFO:	[hmmsearch]	25 of 124 task(s) completed
+  INFO:	[hmmsearch]	50 of 124 task(s) completed
+  INFO:	[hmmsearch]	50 of 124 task(s) completed
+  INFO:	[hmmsearch]	63 of 124 task(s) completed
+  INFO:	[hmmsearch]	75 of 124 task(s) completed
+  INFO:	[hmmsearch]	87 of 124 task(s) completed
+  INFO:	[hmmsearch]	100 of 124 task(s) completed
+  INFO:	[hmmsearch]	112 of 124 task(s) completed
+  INFO:	[hmmsearch]	124 of 124 task(s) completed
+  WARNING:	BUSCO did not find any match. Make sure to check the log files if this is unexpected.
+  INFO:	Results:	C:0.0%[S:0.0%,D:0.0%],F:0.0%,M:100.0%,n:124	   
+  
+  INFO:	Downloading file 'https://busco-data.ezlab.org/v4/data/lineages/eukaryota_odb10.2020-09-10.tar.gz'
+  INFO:	Decompressing file '/local/bgfs/jennifer.chang/5201521/nxf.ZePY1c0zfl/busco_downloads/lineages/eukaryota_odb10.tar.gz'
+  INFO:	Running BUSCO using lineage dataset eukaryota_odb10 (eukaryota, 2020-09-10)
+  INFO:	Running 1 job(s) on makeblastdb, starting at 10/26/2020 17:05:57
+  INFO:	Creating BLAST database with input file
+  INFO:	[makeblastdb]	1 of 1 task(s) completed
+  INFO:	Running a BLAST search for BUSCOs against created database
+  INFO:	Running 1 job(s) on tblastn, starting at 10/26/2020 17:05:57
+  INFO:	[tblastn]	1 of 1 task(s) completed
+  INFO:	Running Augustus gene predictor on BLAST search results.
+  INFO:	Running Augustus prediction using fly as species:
+  WARNING:	No jobs to run on augustus
+  INFO:	Extracting predicted proteins...
+  WARNING:	Augustus did not recognize any genes matching the dataset eukaryota_odb10 in the input file. If this is unexpected, check your input file and your installation of Augustus
+
+Command error:
+  ERROR:	No genes were recognized by BUSCO. Please check the content of your input file.
+  ERROR:	BUSCO analysis failed !
+  ERROR:	Check the logs, read the user guide, and check the BUSCO issue board on https://gitlab.com/ezlab/busco/issues
+
+Work dir:
+  /lustre/project/isu_gif_vrsc/jenchang/github/assemblyStats/work/43/51f7ea420f6e6f6c4aa6e71a0a8ccf
+
+Tip: you can replicate the issue by changing to the process work dir and entering the command `bash .command.run`
+```
+
+</details>
+
 ### Notes:
 
 Ceres busco (v4.0.2) is out of date. Current stable version can be checked at [https://busco.ezlab.org/](https://busco.ezlab.org/) which is v4.1.2 as of Oct 26th, 2020.

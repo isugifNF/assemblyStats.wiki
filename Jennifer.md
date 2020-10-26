@@ -69,3 +69,30 @@ busco3/3.0.2
 busco3/3.1.0                      (D) 
 busco4/4.0.2                          
 ```
+
+Atlas doesn't have busco yet
+
+```
+--------------------------------------------------- /apps/modulefiles/core ----------------------------------------------------
+   advisor/2020.2     fftw/3.3.8       intel/2020.2           namd/2.14            pgi/2020-20.4     (D)    sparsehash/2.0.4
+   antlr/2.7.7        gcc/10.2.0       intelpython3/2020.2    ncl/6.6.2            pigz/2.4                 sqlite/3.32.3
+   boost/1.70         gd/2.3.0         jasper/1.900.1         nco/4.9.3            plink2/2.3               szip/2.1.1
+   bowtie2/2.4.1      gdal/3.1.2       jellyfish/2.3.0        netcdf/4.7.4         prodigal/2.6.3           tassel/5.2.64
+   cairo/1.17.2       gempak/7.5.1     julia/1.5.1            nwchem/7.0.0         proj/7.1.0               udunits/2.2.26
+   canu/2.1           geos/3.8.1       local/0.1              openblas/0.3.10      pycharm/2020.2           vep/100.4
+   chapel/1.22.1      git/2.28.0       make/4.3               openjdk/14.0.2       python/3.7.5             vmd/1.9.3
+   cmake/3.18.1       gnuplot/5.2.7    matlab/2019b           openmpi/4.0.4        qt/5.12.1                vtune/2020.2
+   contrib/0.1        go/1.13.5        meryl/1.0              ovito/3.2.0          r/4.0.2                  w3lib/2.0.6
+   cuda/11.0.3        grace/5.1.25     mesa/20.1.6            p4vasp/0.3.30        rdesktop/2.2.0           xcrysden/1.5.60
+   eigen/3.3.7        gsl/2.6          minimap2/2.17          parallel/20200722    root/6.22.00             xpdf/4.02
+   exonerate/2.2.0    hdf5/1.10.6      minpath/1.4            paraview/5.7.0       rstudio/1.3.1073         zlib/1.2.11
+   fastqc/0.11.9      htslib/1.10.2    mkl/2020.2             pdsh/2.34            singularity/3.5.2
+   ferret/7.5.0       hwloc/2.2.0      mpich/3.3.2            perl/5.32.0          slurm/20.02.4
+   ffmpeg/4.3.1       impi/2020.2      munge/0.5.13           pgi/2019-19.9        snopt/7.7
+
+  Where:
+   D:  Default Module
+
+Use "module spider" to find all possible modules and extensions.
+Use "module keyword key1 key2 ..." to search for all possible modules matching any of the "keys".
+```

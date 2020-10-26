@@ -141,3 +141,35 @@ mv busco:v4.1.2_cv1.sif busco:v4.1.2_cv1.img
 mv downpore:0.3.3--h375a9b1_0.sif downpore:0.3.3--h375a9b1_0.img
 mv swift_latest.sif swift.img
 ```
+
+Fudge brackets! Gah, will get through this...maybe BUSCO submits slurm jobs? will need to add project name
+
+```
+executor >  slurm (3)
+[-        ] process > runBUSCOlist             -
+[-        ] process > runAssemblyStats (1)     -
+[e3/aeace9] process > runAssemblathonStats (1) [100%] 1 of 1 ✔
+[df/fab30a] process > setupBUSCO               [100%] 1 of 1 ✔
+[8c/4c1e77] process > runBUSCO (1)             [100%] 1 of 1, failed: 1
+Error executing process > 'runBUSCO (1)'
+
+Caused by:
+  Failed to submit process to grid scheduler for execution
+
+Command executed:
+
+  sbatch .command.run
+
+Command exit status:
+  1
+
+Command output:
+  sbatch: error: You must specify an account!
+  sbatch: error: Batch job submission failed: Unspecified error
+
+Work dir:
+  /project/isu_gif_vrsc/Jennifer/github/assemblyStats/work/8c/4c1e7730f25ed44ac94ae25625cd54
+
+Tip: you can try to figure out what's wrong by changing to the process work dir and showing the script file named `.command.sh`
+
+```

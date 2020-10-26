@@ -107,14 +107,37 @@ Use "module spider" to find all possible modules and extensions.
 Use "module keyword key1 key2 ..." to search for all possible modules matching any of the "keys".
 ```
 
-There's some singularity weirdness on Atlas... been having to manually pull the images first and placing them in the `work/singularity` folder.
+There's some singularity weirdness on Atlas... 
+
+```
+[-        ] process > runBUSCOlist         -
+[-        ] process > runAssemblyStats     -
+[-        ] process > runAssemblathonStats -
+[-        ] process > setupBUSCO           -
+Error executing process > 'setupBUSCO'
+
+Caused by:
+  Failed to pull singularity image
+  command: singularity pull  --name ezlabgva-busco-v4.1.2_cv1.img docker://ezlabgva/busco:v4.1.2_cv1 > /dev/null
+  status : 255
+  message:
+    time="2020-10-26T12:27:24-05:00" level=warning msg="\"/run/user/1727000558\" directory set by $XDG_RUNTIME_DIR does not exist. Either create the directory or unset $XDG_RUNTIME_DIR.: stat /run/user/1727000558: no such file or directory: Trying to pull image in the event that it is a public image."
+    FATAL:   While making image from oci registry: failed to get checksum for docker://ezlabgva/busco:v4.1.2_cv1: pinging docker registry returned: Get https://registry-1.docker.io/v2/: dial tcp 3.218.162.19:443: i/o timeout
+```
+
+been having to manually pull the images first and placing them in the `work/singularity` folder.
 
 ```
 ml singularity
 
-singularity pull docker://ezlabgva/busco:v4.1.2_cv1
-singularity pull quay.io/biocontainers/downpore:0.3.3--h375a9b1_0
+singularity pull --name ezlabgva-busco-v4.1.2_cv1.img docker://ezlabgva/busco:v4.1.2_cv1
+singularity pull docker://quay.io/biocontainers/downpore:0.3.3--h375a9b1_0
 singularity pull docker://swift
 
-mv *.img work/singularity/.
+mv *.sif work/singularity/.
+cd work/singularity
+# rename sif to img... not sure why this matters...
+mv busco:v4.1.2_cv1.sif busco:v4.1.2_cv1.img
+mv downpore:0.3.3--h375a9b1_0.sif downpore:0.3.3--h375a9b1_0.img
+mv swift_latest.sif swift.img
 ```

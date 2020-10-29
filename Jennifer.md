@@ -2,93 +2,155 @@
 
 * Test on Ceres & Atlas
 
-### Blind Run
+## Installation
+
+Git clone and print help statement.
 
 ```
 ml nextflow
 git clone https://github.com/isugifNF/assemblyStats.git
-
+cd assemblyStats.git
 
 nextflow run main.nf --help
 
 #> N E X T F L O W  ~  version 20.07.1
-#> Launching `main.nf` [admiring_torricelli] - revision: dc357cdd49
+#> Launching `main.nf` [magical_allen] - revision: af24e0e991
 #> ----------------------------------------------------
-#>                                     \\---------//       
-#>       ___  ___        _   ___  ___    \\-----//        
-#>        |  (___  |  | / _   |   |_       \-//         
-#>       _|_  ___) |__| \_/  _|_  |        // \        
-#>                                       //-----\\       
-#>                                     //---------\\       
-#>       isugifNF/nanoQCtrim  v1.0.0       
-#>     ----------------------------------------------------
+#>                                 \\---------//       
+#>   ___  ___        _   ___  ___    \\-----//        
+#>    |  (___  |  | / _   |   |_       \-//         
+#>   _|_  ___) |__| \_/  _|_  |        // \        
+#>                                   //-----\\       
+#>                                 //---------\\       
+#>   isugifNF/assemblyStats  v1.0.0       
+#> ----------------------------------------------------
 #> Usage:
-#>       The typical command for running the pipeline are as follows:
+#>   The typical command for running the pipeline are as follows:
 #> 
-#>       nextflow run isugifNF/assemblyStats --genomes "*fasta" --outdir newStats3 --threads 16 --options "-l eukaryota_odb10" -profile condo,singularity
-#>       nextflow run isugifNF/assemblyStats --genomes "*fasta" --outdir newStats3 --threads 16 --options "-l mollusca_odb10" -profile condo,singularity --buscoOnly
-#> 
-#>       Mandatory arguments:
-#> 
-#>       --genomes                      genome assembly fasta files to run stats on. (./data/*.fasta)
-#>       -profile singularity           as of now, this workflow only works using singularity and requires this profile [be sure singularity is in your path]
-#> 
-#>       Optional arguments:
-#>       --outdir                       Output directory to place final output
-#>       --threads                      Number of CPUs to use during the NanoPlot job [16]
-#>       --queueSize                    Maximum number of jobs to be queued [18]
-#>       --options                      ["--auto-lineage"], you may also consider  "--auto-lineage-prok","--auto-lineage-euk",""-l eukaryota_odb10"
-#>       --listDatasets                 Display the list of available BUSCO lineage datasets to use in --options pipeline parameter.
-#>       buscoOnly                      When you just want to run a different lineage and not rerun the assemblathon stats
-#>       --help                         This usage statement.
+#>   nextflow run isugifNF/assemblyStats --genomes "*fasta" --outdir newStats3 --threads 16 --options "-l eukaryota_odb10" -profile condo,singularity
+#>   nextflow run isugifNF/assemblyStats --genomes "*fasta" --outdir newStats3 --threads 16 --options "-l mollusca_odb10" -profile condo,singularity --buscoOnly
 
+#>   Mandatory arguments:
+#> 
+#>   --genomes                      genome assembly fasta files to run stats on. (./data/*.fasta)
+#>   -profile singularity           as of now, this workflow only works using singularity and requires this profile [be sure singularity is in your path]
+#> 
+#>   Optional arguments:
+#>   --outdir                       Output directory to place final output
+#>   --threads                      Number of CPUs to use during the NanoPlot job [16]
+#>   --queueSize                    Maximum number of jobs to be queued [18]
+#>   --options                      ["--auto-lineage"], you may also consider  "--auto-lineage-prok","--auto-lineage-euk",""-l eukaryota_odb10"
+#>   --listDatasets                 Display the list of available BUSCO lineage datasets to use in --options pipeline parameter.
+#>   --buscoOnly                      When you just want to run a different lineage and not rerun the assemblathon stats
+#>   --help                         This usage statement.
+```
 
-nextflow run main.nf --genomes "*fasta" --outdir newStats3 --threads 16 --options "-l eukaryota_odb10" -profile condo,singularity -resume
+The program dependencies are provided as singularity containers (see top of `main.nf`).
+
+## Running the Pipeline
+
+Attempt a small test run
+
+```
+nextflow run main.nf \
+  --genomes "*fasta" \
+  --outdir newStats3 \
+  --threads 16 \
+  --options "-l eukaryota_odb10" \
+  -profile condo,singularity \
+  -resume
 
 #> N E X T F L O W  ~  version 20.07.1
-#> Launching `main.nf` [confident_shockley] - revision: dc357cdd49     -
-#> executor >  slurm (2)
-#> executor >  slurm (3)
+#> Launching `main.nf` [exotic_roentgen] - revision: af24e0e991
+#> executor >  slurm (4)
+#> executor >  slurm (4)
 #> [-        ] process > runBUSCOlist             -
-#> [63/d6606b] process > runAssemblyStats (1)     [100%] 1 of 1 ✔
-#> [9d/d6f72e] process > runAssemblathonStats (1) [100%] 1 of 1 ✔
-#> [11/ff49c2] process > setupBUSCO               [100%] 1 of 1 ✔
-#> Channel `genome_BUSCO` has been used twice as an input by process `runBUSCO` and another operator
+#> [8d/2809a7] process > runAssemblyStats (1)     [100%] 1 of 1 ✔
+#> [74/49c5ad] process > runAssemblathonStats (1) [100%] 1 of 1 ✔
+#> [e3/64372e] process > setupBUSCO               [100%] 1 of 1 ✔
+#> [c3/c3fe1a] process > runBUSCO (1)             [100%] 1 of 1, failed: 1 ✘
+#> Error executing process > 'runBUSCO (1)'
+#> 
+#> Caused by:
+#>   Missing output file(s) `headtest/short_summary.specific.*.txt` expected by process `runBUSCO (1)`
+#> 
+#> Command executed:
+#> 
+#>   busco     -o headtest     -i headtest.fasta     -l eukaryota_odb10     -m genome     -c 16     -f
+#> 
+#> Command exit status:
+#>   0
+#> 
+#> Command output:
+#>   INFO:	***** Start a BUSCO v4.1.2 analysis, current time: 10/29/2020 13:01:04 *****
+#>   INFO:	Configuring BUSCO with /busco/config/config.ini
+#>   INFO:	Mode is genome
+#>   INFO:	Input file is headtest.fasta
+#>   INFO:	Downloading information on latest versions of BUSCO data...
+#>   INFO:	Downloading file 'https://busco-data.ezlab.org/v4/data/lineages/eukaryota_odb10.2020-09-10.tar.gz'
+#>   INFO:	Decompressing file '/local/bgfs/jennifer.chang/5231325/nxf.ilx7jjEAA4/busco_downloads/lineages/eukaryota_odb10.tar.gz'
+#>   INFO:	Running BUSCO using lineage dataset eukaryota_odb10 (eukaryota, 2020-09-10)
+#>   INFO:	Running 1 job(s) on makeblastdb, starting at 10/29/2020 13:01:18
+#>   INFO:	Creating BLAST database with input file
+#>   INFO:	[makeblastdb]ST 1 of 1 task(s) completed
+#>   INFO:	Running a BLAST search for BUSCOs against created database
+#>   INFO:	Running 1 job(s) on tblastn, starting at 10/29/2020 13:01:18
+#>   INFO:	[tblastn]ugustus1 of 1 task(s) completed
+#>   INFO:	Running Augustus gene predictor on BLAST search results.
+#>   INFO:NRunning Augustus prediction using fly as species:
+#>   WARNING:tractiNo jobs to run on augustus
+#>   INFO:	Extracting predicted proteins...
+#> 
+#> Command error:
+#>   ERROR:	Augustus did not recognize any genes matching the dataset eukaryota_odb10 in the input file. If this is unexpected, check your input file and your installation of Augustus
+#>   
+#>   ERROR:	BUSCO analysis failed !
+#>   ERROR:	Check the logs, read the user guide, and check the BUSCO issue board on https://gitlab.com/ezlab/busco/issues
+#> 
+#> Work dir:
+#>   /lustre/project/isu_gif_vrsc/jenchang/github/assemblyStats/work/c3/c3fe1a42075aff7fd54c15fc5e3b3f
+#> 
+#> Tip: view the complete command output by changing to the process work dir and entering the command `cat .command.out`
+```
 
+To view the files that were generated before the error.
 
+```
 find newStats3/
 
-#> newStats3/
-#> newStats3/assemblyStats
-#> newStats3/assemblyStats/headtest.assemblyStats
-#> newStats3/assemblathonStats
-#> newStats3/assemblathonStats/headtest.assemblathonStats
-#> newStats3/config
+#> newStat3
+#> newStat3/assemblyStats
+#> newStat3/assemblyStats/headtest.assemblyStats
+#> newStat3/assemblathonStats
+#> newStat3/assemblathonStats/headtest.assemblathonStats
+#> newStat3/report.html
+#> newStat3/config
+#> newStat3/timeline.html
 ```
+
 
 Start debugging and tuning for Ceres...
 
-#### List Datasets
+## Pick an appropriate database
+
+The pipeline can list the BUSCO datasets using: 
 
 ```
-nextflow run main.nf --listDatasets -profile ceres,singularity
+nextflow run main.nf \
+  --listDatasets \
+  -profile ceres,singularity
 ```
 
-<details><summary>output</summary>
+<details><summary>See BUSCO datasets</summary>
 
 ```
 N E X T F L O W  ~  version 20.07.1
-Launching `main.nf` [soggy_poincare] - revision: c15eed71d7
-[-        ] process > runBUSCOlist -
-[-        ] process > runBUSCOlist [  0%] 0 of 1
+Launching `main.nf` [determined_jepsen] - revision: af24e0e991
 executor >  slurm (1)
-executor >  slurm (1)
-[db/9af1be] process > runBUSCOlist [  0%] 0 of 1
-Pulling Singularity image docker://ezlabgva/busco:v4.1.2_cv1 [cache /lustre/project/isu_gif_vrsc/jenchang/github/assemblyStats/work/singularity/ezlabgva-busco-v4.1.2_cv1.img]
-WARN: Singularity cache directory has not been defined -- Remote image will be stored in the path: /lustre/project/isu_gif_vrsc/jenchang/github/assemblyStats/work/singularity -- Use env variable NXF_SINGULARITY_CACHEDIR to specify a different location
+[55/1fbdb6] process > runBUSCOlist [  0%] 0 of 1
 INFO:	Downloading information on latest versions of BUSCO data...
 INFO:	Downloading file 'https://busco-data.ezlab.org/v4/data/information/lineages_list.2019-11-27.txt.tar.gz'
-INFO:	Decompressing file '/local/bgfs/jennifer.chang/5200895/nxf.bDFSpgOnuL/busco_downloads/information/lineages_list.2019-11-27.txt.tar.gz'
+INFO:	Decompressing file '/local/bgfs/jennifer.chang/5231316/nxf.yWApxXU1oi/busco_downloads/information/lineages_list.2019-11-27.txt.tar.gz'
 
 ################################################
 
@@ -258,33 +320,31 @@ Datasets available to be used with BUSCOv4 as of 2019/11/27:
                  - poales_odb10
              - eudicots_odb10
                  - brassicales_odb10
+                 - fabales_odb10
+                 - solanales_odb10
 executor >  slurm (1)
-executor >  slurm (1)
-[db/9af1be] process > runBUSCOlist [100%] 1 of 1 ✔
-Pulling Singularity image docker://ezlabgva/busco:v4.1.2_cv1 [cache /lustre/project/isu_gif_vrsc/jenchang/github/assemblyStats/work/singularity/ezlabgva-busco-v4.1.2_cv1.img]
-WARN: Singularity cache directory has not been defined -- Remote image will be stored in the path: /lustre/project/isu_gif_vrsc/jenchang/github/assemblyStats/work/singularity -- Use env variable NXF_SINGULARITY_CACHEDIR to specify a different location
-
-[jennifer.chang@ceres19-compute-25 assemblyStats]$ ls -ltr
-total 100
--rw-rw-r--. 1 jennifer.chang proj-isu_gif_vrsc   111 Oct 26 15:47 README.md
--rw-rw-r--. 1 jennifer.chang proj-isu_gif_vrsc  1830 Oct 26 15:47 other.nf
--rw-rw-r--. 1 jennifer.chang proj-isu_gif_vrsc 62780 Oct 26 15:47 headtest.fasta
--rw-rw-r--. 1 jennifer.chang proj-isu_gif_vrsc  1949 Oct 26 15:48 nextflow.config
-drwxrwsr-x. 2 jennifer.chang proj-isu_gif_vrsc  4096 Oct 26 15:48 bin
--rw-rw-r--. 1 jennifer.chang proj-isu_gif_vrsc  6397 Oct 26 15:59 main.nf
-drwxrwsr-x. 2 jennifer.chang proj-isu_gif_vrsc  4096 Oct 26 16:19 configs
-drwxrwsr-x. 4 jennifer.chang proj-isu_gif_vrsc  4096 Oct 26 16:22 work
-drwxrwsr-x. 2 jennifer.chang proj-isu_gif_vrsc  4096 Oct 26 16:22 out_dir
-[jennifer.chang@ceres19-compute-25 assemblyStats]$ cd out_dir/
-[jennifer.chang@ceres19-compute-25 out_dir]$ ls
-list.txt  report.html  timeline.html
-
+[55/1fbdb6] process > runBUSCOlist [100%] 1 of 1 ✔
 ```
+
 </details>
 
+Notice that `eukaryota_odb10` which was in the example is listed. The AUGUSTUS error is because `headtest.fasta` is too short, will need to find a genome, maybe arabidopsis an rerun with appropriate database.
+
+## Pick an appropriate genome to test
+
+Maybe arabidopsis... although I have a vague memory that this is a large dataset.
+
+Check NCBI for assembled genomes, sorted by size. Pick something of reasonable quality and small size.
+
+* [List of genomes by eukaryotic organism](https://www.ncbi.nlm.nih.gov/genome/browse#!/eukaryotes/)
+
+Fetch dataset
+
 ```
-nextflow run main.nf --genomes headtest.fasta -profile ceres,singularity
+wget ....
 ```
+
+## Scrap after this
 
 <details><summary>output- error</summary>
 

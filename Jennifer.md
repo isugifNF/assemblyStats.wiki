@@ -338,11 +338,32 @@ Check NCBI for assembled genomes, sorted by size. Pick something of reasonable q
 
 * [List of genomes by eukaryotic organism](https://www.ncbi.nlm.nih.gov/genome/browse#!/eukaryotes/)
 
-Fetch dataset
+Fetch dataset, from the arabidopsis genome mentioned in the Bioinformatic workbook: [RNA-Seq Data Analysis](https://bioinformaticsworkbook.org/dataAnalysis/RNA-Seq/RNA-SeqIntro/RNAseq-using-a-genome.html#gsc.tab=0)
 
 ```
-wget ....
+wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/735/GCF_000001735.4_TAIR10.1/GCF_000001735.4_TAIR10.1_genomic.fna.gz
+gzip -d GCF_000001735.4_TAIR10.1_genomic.fna.gz 
 ```
+
+Rerun with Arabidopsis genome
+
+```
+nextflow run main.nf \
+  --genomes "GCF_000001735.4_TAIR10.1_genomic.fna" \
+  --outdir arabStat \
+  --threads 16 \
+  --options "-l eukaryota_odb10" \
+  -profile condo,singularity \
+  -resume
+```
+
+Although `viridiplantae_odb10` is probably more appropriate.
+
+<details><summary>See arabidopsis output</summary>
+
+To be filled in...
+
+</details>
 
 ## Scrap after this
 

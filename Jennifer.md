@@ -359,11 +359,51 @@ nextflow run main.nf \
 
 Although `viridiplantae_odb10` is probably more appropriate.
 
-<details><summary>See arabidopsis output</summary>
+See arabidopsis output below... took maybe 9 minutes on the BUSCO step.
 
-To be filled in...
+```
+N E X T F L O W  ~  version 20.07.1
+Launching `main.nf` [mad_sax] - revision: af24e0e991
+executor >  slurm (1)
+[-        ] process > runBUSCOlist             -
+[72/d691ff] process > runAssemblyStats (1)     [100%] 1 of 1, cached: 1 ✔
+[a1/2bc624] process > runAssemblathonStats (1) [100%] 1 of 1, cached: 1 ✔
+[e3/64372e] process > setupBUSCO               [100%] 1 of 1, cached: 1 ✔
+[dd/d168f9] process > runBUSCO (1)             [100%] 1 of 1 ✔
+Completed at: 29-Oct-2020 13:44:38
+Duration    : 9m 16s
+CPU hours   : 0.2 (5% cached)
+Succeeded   : 1
+Cached      : 3
+```
 
-</details>
+Let's take a look at the output folder
+
+```
+find arabStat/
+
+#> arabStat/
+#> arabStat/report.html.1
+#> arabStat/BUSCOResults
+#> arabStat/BUSCOResults/GCF_000001735
+#> arabStat/BUSCOResults/GCF_000001735/GCF_000001735
+#> arabStat/BUSCOResults/GCF_000001735/GCF_000001735/short_summary.specific.eukaryota_odb10.GCF_000001735.txt
+#> arabStat/assemblyStats
+#> arabStat/assemblyStats/GCF_000001735.assemblyStats
+#> arabStat/timeline.html.1
+#> arabStat/BUSCO
+#> arabStat/BUSCO/GCF_000001735
+#> arabStat/BUSCO/GCF_000001735/short_summary.specific.eukaryota_odb10.GCF_000001735.txt
+#> arabStat/BUSCO/GCF_000001735/run_eukaryota_odb10
+#> arabStat/BUSCO/GCF_000001735/logs
+#> arabStat/BUSCO/GCF_000001735/blast_db
+#> arabStat/assemblathonStats
+#> arabStat/assemblathonStats/GCF_000001735.assemblathonStats
+#> arabStat/report.html
+#> arabStat/config
+#> arabStat/timeline.html
+```
+
 
 ## Scrap after this
 
@@ -620,4 +660,58 @@ Work dir:
 
 Tip: you can try to figure out what's wrong by changing to the process work dir and showing the script file named `.command.sh`
 
+```
+
+Something's weird... it seems to be downloading files but trying to access those files before it's finished....
+
+```
+executor >  slurm (4)
+[-        ] process > runBUSCOlist             -
+[40/39b1d0] process > runAssemblyStats (1)     [100%] 1 of 1 ✔
+[a7/a6d349] process > runAssemblathonStats (1) [100%] 1 of 1 ✔
+[a6/915bdd] process > setupBUSCO               [100%] 1 of 1 ✔
+[62/7a8aed] process > runBUSCO (1)             [100%] 1 of 1, failed: 1 ✘
+Error executing process > 'runBUSCO (1)'
+
+Caused by:
+  Missing output file(s) `GCF_000001735/short_summary.specific.*.txt` expected by process `runBUSCO (1)`
+
+Command executed:
+
+  busco     -o GCF_000001735     -i GCF_000001735.4_TAIR10.1_genomic.fna     -l eukaryota_odb10     -m genome     -c 16     -f
+
+Command exit status:
+  0
+
+Command output:
+  INFO: ***** Start a BUSCO v4.1.2 analysis, current time: 10/29/2020 14:19:07 *****
+  INFO: Configuring BUSCO with /busco/config/config.ini
+  INFO: Mode is genome
+  INFO: Input file is GCF_000001735.4_TAIR10.1_genomic.fna
+  INFO: Downloading information on latest versions of BUSCO data...
+
+Command error:
+  CRITICAL:     Unhandled exception occurred:
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.7/dist-packages/busco/run_BUSCO.py", line 180, in run_BUSCO
+      config_manager.load_busco_config(sys.argv)
+    File "/usr/local/lib/python3.7/dist-packages/busco/BuscoLogger.py", line 55, in wrapped_func
+      self.retval = func(*args, **kwargs)
+    File "/usr/local/lib/python3.7/dist-packages/busco/ConfigManager.py", line 46, in load_busco_config
+      self.config.validate()
+    File "/usr/local/lib/python3.7/dist-packages/busco/BuscoConfig.py", line 248, in validate
+      self._init_downloader()
+    File "/usr/local/lib/python3.7/dist-packages/busco/BuscoConfig.py", line 49, in _init_downloader
+      self.downloader = BuscoDownloadManager(self)
+    File "/usr/local/lib/python3.7/dist-packages/busco/BuscoDownloadManager.py", line 49, in __init__
+      self._load_versions()
+    File "/usr/local/lib/python3.7/dist-packages/busco/BuscoDownloadManager.py", line 59, in _load_versions
+      with open(versions_file, "r") as v_file:
+  FileNotFoundError: [Errno 2] No such file or directory: '/tmp/nxf.6XUZAmmXlN/busco_downloads/file_versions.tsv'
+  
+
+Work dir:
+  /project/isu_gif_vrsc/Jennifer/github/assemblyStats/work/62/7a8aedcbb632b4a4a4433ef5edb217
+
+Tip: you can replicate the issue by changing to the process work dir and entering the command `bash .command.run`
 ```

@@ -716,3 +716,39 @@ out_dir/report.html
 out_dir/config
 out_dir/timeline.html
 ```
+
+## Atlas HPC Test
+
+```
+ssh atlas
+git clone https://github.com/isugifNF/assemblyStats.git
+cd assemblyStats
+git checkout dev_jennifer
+
+#E. coli
+wget ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/Yersinia_pestis/representative/GCF_000222975.1_ASM22297v1/GCF_000222975.1_ASM22297v1_genomic.fna.gz
+mv GCF_000222975.1_ASM22297v1_genomic.fna.gz Ecoli.fasta.gz
+gunzip Ecoli.fasta.gz
+
+#Yersinia Pestis
+wget ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/Escherichia_coli/reference/GCF_000005845.2_ASM584v2/GCF_000005845.2_ASM584v2_genomic.fna.gz
+mv GCF_000005845.2_ASM584v2_genomic.fna.gz Yerpes.fasta.gz
+gunzip Yerpes.fasta.gz
+
+module load singularity
+
+singularity pull 
+singularity pull  --name ezlabgva-busco-v4.1.4_cv1.img docker://ezlabgva/busco:v4.1.4_cv1
+singularity pull  --name swift.img docker://swift
+mkdir work
+mkdir work/singularity
+mv *.img work/singularity/.
+
+NEXTFLOW=/project/isu_gif_vrsc/programs/nextflow
+$NEXTFLOW run main.nf \
+  --genomes "*.fasta"  \
+  --options "-l bacteria_odb10" \
+  -profile singularity,ceres \
+  --account isu_gif_vrsc \
+  -resume
+```

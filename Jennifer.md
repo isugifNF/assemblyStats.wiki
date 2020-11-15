@@ -604,3 +604,115 @@ Work dir:
 
 Tip: you can replicate the issue by changing to the process work dir and entering the command `bash .command.run`
 ```
+
+# November 15, 2020
+
+## Ceres HPC Test
+
+```
+ssh ceres
+git clone https://github.com/isugifNF/assemblyStats.git
+cd assemblyStats
+git checkout dev_jennifer
+
+#E. coli
+wget ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/Yersinia_pestis/representative/GCF_000222975.1_ASM22297v1/GCF_000222975.1_ASM22297v1_genomic.fna.gz
+mv GCF_000222975.1_ASM22297v1_genomic.fna.gz Ecoli.fasta.gz
+gunzip Ecoli.fasta.gz
+
+#Yersinia Pestis
+wget ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/Escherichia_coli/reference/GCF_000005845.2_ASM584v2/GCF_000005845.2_ASM584v2_genomic.fna.gz
+mv GCF_000005845.2_ASM584v2_genomic.fna.gz Yerpes.fasta.gz
+gunzip Yerpes.fasta.gz
+
+module load nextflow
+nextflow run main.nf \
+  --genomes "*.fasta"  \
+  --options "-l bacteria_odb10" \
+  -profile singularity,ceres \
+  --account ag100pest \
+  -resume
+```
+
+**output**
+
+Seems to have worked. 
+
+```
+N E X T F L O W  ~  version 20.07.1
+Launching `main.nf` [golden_bernard] - revision: 4565f79756
+executor >  slurm (7)
+[-        ] process > runBUSCOlist             -
+[1b/ef4b49] process > runAssemblyStats (2)     [100%] 2 of 2 ✔
+[af/79b11d] process > runAssemblathonStats (2) [100%] 2 of 2 ✔
+[ed/df2c75] process > setupBUSCO               [100%] 1 of 1 ✔
+[8a/e5b4e8] process > runBUSCO (2)             [100%] 2 of 2 ✔
+
+JobId=5289333 JobName=Stat_NextFlow
+   UserId=jennifer.chang(1727000558) GroupId=jennifer.chang(1727000558) MCS_label=N/A
+   Priority=1134289 Nice=0 Account=isu_gif_vrsc QOS=memlimit
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:51 TimeLimit=1-00:00:00 TimeMin=N/A
+   SubmitTime=2020-11-15T16:03:54 EligibleTime=2020-11-15T16:03:54
+   AccrueTime=2020-11-15T16:03:54
+   StartTime=2020-11-15T16:03:55 EndTime=2020-11-16T16:03:55 Deadline=N/A
+   PreemptEligibleTime=2020-11-15T16:03:55 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2020-11-15T16:03:55
+   Partition=short AllocNode:Sid=ceres:36421
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=ceres19-compute-61
+   BatchHost=ceres19-compute-61
+   NumNodes=1 NumCPUs=16 NumTasks=16 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
+   TRES=cpu=16,mem=49600M,node=1,billing=16
+   Socks/Node=* NtasksPerN:B:S:C=16:0:*:* CoreSpec=*
+   MinCPUsNode=16 MinMemoryCPU=3100M MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
+   Command=/lustre/project/isu_gif_vrsc/jenchang/_wrkspc/2020-11-15_NF_account/assemblyStats/submit_nf.slurm
+   WorkDir=/lustre/project/isu_gif_vrsc/jenchang/_wrkspc/2020-11-15_NF_account/assemblyStats
+   Comment=Time 20201115160353,  
+   StdErr=/lustre/project/isu_gif_vrsc/jenchang/_wrkspc/2020-11-15_NF_account/assemblyStats/R-Stat_NextFlow.%J.err
+   StdIn=/dev/null
+   StdOut=/lustre/project/isu_gif_vrsc/jenchang/_wrkspc/2020-11-15_NF_account/assemblyStats/R-Stat_NextFlow.%J.out
+   Power=
+   MailUser=jenchang@iastate.edu MailType=BEGIN,END
+```
+
+Output files
+
+```
+$ find out_dir
+
+out_dir
+out_dir/BUSCOResults
+out_dir/BUSCOResults/Ecoli
+out_dir/BUSCOResults/Ecoli/Ecoli
+out_dir/BUSCOResults/Ecoli/Ecoli/short_summary.specific.bacteria_odb10.Ecoli.txt
+out_dir/BUSCOResults/Yerpes
+out_dir/BUSCOResults/Yerpes/Yerpes
+out_dir/BUSCOResults/Yerpes/Yerpes/short_summary.specific.bacteria_odb10.Yerpes.txt
+out_dir/assemblyStats
+out_dir/assemblyStats/Ecoli.assemblyStats
+out_dir/assemblyStats/Yerpes.assemblyStats
+out_dir/Busco_version.txt
+out_dir/BUSCO
+out_dir/BUSCO/Ecoli
+out_dir/BUSCO/Ecoli/run_bacteria_odb10
+out_dir/BUSCO/Ecoli/prodigal_output
+out_dir/BUSCO/Ecoli/short_summary.specific.bacteria_odb10.Ecoli.txt
+out_dir/BUSCO/Ecoli/logs
+out_dir/BUSCO/Ecoli/blast_db
+out_dir/BUSCO/Yerpes
+out_dir/BUSCO/Yerpes/run_bacteria_odb10
+out_dir/BUSCO/Yerpes/prodigal_output
+out_dir/BUSCO/Yerpes/short_summary.specific.bacteria_odb10.Yerpes.txt
+out_dir/BUSCO/Yerpes/logs
+out_dir/BUSCO/Yerpes/blast_db
+out_dir/assemblathonStats
+out_dir/assemblathonStats/Ecoli.assemblathonStats
+out_dir/assemblathonStats/Yerpes.assemblathonStats
+out_dir/report.html
+out_dir/config
+out_dir/timeline.html
+```

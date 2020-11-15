@@ -724,7 +724,11 @@ ssh atlas
 git clone https://github.com/isugifNF/assemblyStats.git
 cd assemblyStats
 git checkout dev_jennifer
+```
 
+Fetch dataset 
+
+```
 #E. coli
 wget ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/Yersinia_pestis/representative/GCF_000222975.1_ASM22297v1/GCF_000222975.1_ASM22297v1_genomic.fna.gz
 mv GCF_000222975.1_ASM22297v1_genomic.fna.gz Ecoli.fasta.gz
@@ -734,7 +738,11 @@ gunzip Ecoli.fasta.gz
 wget ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/Escherichia_coli/reference/GCF_000005845.2_ASM584v2/GCF_000005845.2_ASM584v2_genomic.fna.gz
 mv GCF_000005845.2_ASM584v2_genomic.fna.gz Yerpes.fasta.gz
 gunzip Yerpes.fasta.gz
+```
 
+Pulling singularity images
+
+```
 module load singularity
 
 singularity pull 
@@ -743,12 +751,79 @@ singularity pull  --name swift.img docker://swift
 mkdir work
 mkdir work/singularity
 mv *.img work/singularity/.
+```
 
+Start nextflow pipeline
+
+```
 NEXTFLOW=/project/isu_gif_vrsc/programs/nextflow
 $NEXTFLOW run main.nf \
   --genomes "*.fasta"  \
   --options "-l bacteria_odb10" \
-  -profile singularity,ceres \
+  -profile singularity,atlas \
   --account isu_gif_vrsc \
   -resume
+```
+
+hmmm... maybe the singularity image is incomplete
+
+```
+N E X T F L O W  ~  version 20.07.1
+Launching `main.nf` [pensive_poitras] - revision: 4565f79756
+executor >  slurm (2)
+[-        ] process > runBUSCOlist             -
+[09/bacd57] process > runAssemblyStats (2)     [100%] 2 of 2, cached: 2 ✔
+[64/d17fd9] process > runAssemblathonStats (1) [100%] 2 of 2, cached: 2 ✔
+[1c/68ba22] process > setupBUSCO               [100%] 1 of 1, cached: 1 ✔
+[0d/036693] process > runBUSCO (1)             [  0%] 0 of 2
+executor >  slurm (2)
+[-        ] process > runBUSCOlist             -
+[09/bacd57] process > runAssemblyStats (2)     [100%] 2 of 2, cached: 2 ✔
+[64/d17fd9] process > runAssemblathonStats (1) [100%] 2 of 2, cached: 2 ✔
+[1c/68ba22] process > setupBUSCO               [100%] 1 of 1, cached: 1 ✔
+[3e/4baffa] process > runBUSCO (2)             [100%] 1 of 1, failed: 1
+Error executing process > 'runBUSCO (1)'
+
+Caused by:
+  Process `runBUSCO (1)` terminated with an error exit status (1)
+
+Command executed:
+
+  busco     -o Ecoli     -i Ecoli.fasta     -l bacteria_odb10     -m genome     -c 16     -f
+
+Command exit status:
+  1
+
+Command output:
+  INFO: ***** Start a BUSCO v4.1.4 analysis, current time: 11/15/2020 16:56:51 *****
+  INFO:bConfiguring BUSCO with /busco/config/config.ini
+  INFO:CMode is genome
+  INFO:bInput file is Ecoli.fasta
+  INFO:eDownloading information on latest versions of BUSCO data...
+
+Command error:
+  /bin/bash: line 0: export: `--account': not a valid identifier
+  CRITICAL:usr/lUnhandled exception occurred:
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.7/dist-packages/busco/run_BUSCO.py", line 180, in run_BUSCO
+      config_manager.load_busco_config(sys.argv)
+    File "/usr/local/lib/python3.7/dist-packages/busco/BuscoLogger.py", line 55, in wrapped_func
+      self.retval = func(*args, **kwargs)
+    File "/usr/local/lib/python3.7/dist-packages/busco/ConfigManager.py", line 46, in load_busco_config
+      self.config.validate()
+    File "/usr/local/lib/python3.7/dist-packages/busco/BuscoConfig.py", line 248, in validate
+      self._init_downloader()
+    File "/usr/local/lib/python3.7/dist-packages/busco/BuscoConfig.py", line 49, in _init_downloader
+      self.downloader = BuscoDownloadManager(self)
+    File "/usr/local/lib/python3.7/dist-packages/busco/BuscoDownloadManager.py", line 49, in __init__
+      self._load_versions()
+    File "/usr/local/lib/python3.7/dist-packages/busco/BuscoDownloadManager.py", line 59, in _load_versions
+      with open(versions_file, "r") as v_file:
+  FileNotFoundError: [Errno 2] No such file or directory: '/tmp/nxf.dgDXMhR7jW/busco_downloads/file_versions.tsv'
+  
+
+Work dir:
+  /project/isu_gif_vrsc/Jennifer/_wrkspc/assemblyStats/work/0d/03669382bc9161c0714d64dd3640df
+
+Tip: when you have fixed the problem you can continue the execution adding the option `-resume` to the run command line
 ```
